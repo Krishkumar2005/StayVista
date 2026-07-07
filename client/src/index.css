@@ -1,0 +1,80 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-sand-50 text-ink-900 font-body antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-pine-900;
+  }
+  p {
+    @apply text-ink-600 leading-relaxed;
+  }
+}
+
+@layer components {
+  /* Small set of shared classes for things repeated everywhere (buttons,
+     section spacing, empty/error states) so components stay readable
+     instead of a 40-class soup on every element. Everything else uses
+     Tailwind utilities directly. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md font-semibold text-sm transition
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-500 focus-visible:outline-offset-2;
+  }
+  .btn-primary {
+    @apply bg-gold-500 text-white hover:bg-gold-400 hover:shadow-soft;
+  }
+  .btn-outline {
+    @apply bg-transparent border border-pine-900 text-pine-900 hover:bg-pine-900 hover:text-white;
+  }
+  .btn-ghost {
+    @apply bg-white/15 text-white border border-white/40;
+  }
+  .btn:disabled {
+    @apply opacity-55 cursor-not-allowed transform-none;
+  }
+  .btn-small {
+    @apply px-3 py-1.5 text-xs;
+  }
+
+  .eyebrow {
+    @apply block font-mono text-xs tracking-widest uppercase text-gold-500 font-semibold mb-2;
+  }
+
+  .section-heading {
+    @apply flex items-end justify-between gap-4 mb-9 flex-col items-start sm:flex-row sm:items-end;
+  }
+
+  .state-box {
+    @apply p-12 text-center border border-dashed border-line rounded-lg text-ink-600;
+  }
+
+  .numeric {
+    @apply font-mono tabular-nums;
+  }
+
+  .amenity-chip {
+    @apply text-xs bg-sand-100 text-ink-600 px-2.5 py-1 rounded-full capitalize;
+  }
+
+  .filter-input {
+    @apply flex-1 min-w-[140px] px-3 py-2.5 border border-line rounded-sm text-sm bg-sand-50
+           focus:outline focus:outline-2 focus:outline-gold-500 focus:outline-offset-1;
+  }
+
+  .spinner {
+    @apply w-7 h-7 border-[3px] border-line border-t-gold-500 rounded-full mx-auto mb-3 animate-spin;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: none; }
+  * { scroll-behavior: auto !important; }
+}
