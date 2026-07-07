@@ -14,12 +14,12 @@ function DashboardStats({ stats }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4.5 mb-12">
       {statCards.map((card) => (
-        <div className="bg-white border border-line rounded-lg p-5.5 flex flex-col gap-1.5" key={card.key}>
+        <div className="bg-white border border-line rounded-lg p-5 m-2 flex flex-col gap-1.5" key={card.key}>
           <span className="text-xs text-ink-600 font-semibold">{card.label}</span>
           <span className="text-2xl font-bold text-pine-900 numeric">{formatValue(stats[card.key], card.format)}</span>
         </div>
       ))}
-      <div className="bg-[#fdf6ec] border border-gold-500 rounded-lg p-5.5 flex flex-col gap-1.5">
+      <div className="bg-[#fdf6ec] border border-gold-500 rounded-lg p-5 m-2 flex flex-col gap-1.5">
         <span className="text-xs text-ink-600 font-semibold">Pending settlements</span>
         <span className="text-2xl font-bold text-pine-900 numeric">
           ₹{Number(stats.pendingSettlements?.amount || 0).toLocaleString("en-IN")}
